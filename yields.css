@@ -1527,7 +1527,7 @@ table.tbl.tm{min-width:100%;border-collapse:separate;border-spacing:0}
 .cnx-msg .row{margin-top:6px}
 
 /* ---------- la connexion : une carte au milieu, la ville derrière ---------- */
-.entree[data-vue="connexion"]{align-items:center;justify-content:center;padding:16px;background:radial-gradient(ellipse at center,rgba(236,240,252,.55) 0%,rgba(236,240,252,.9) 72%)}
+.entree:is([data-vue="connexion"],[data-vue="pause"]){align-items:center;justify-content:center;padding:16px;background:radial-gradient(ellipse at center,rgba(236,240,252,.55) 0%,rgba(236,240,252,.9) 72%)}
 .cnx{width:min(620px,100%);max-height:100%;overflow:auto;padding:16px 22px 14px;display:flex;flex-direction:column;gap:14px}
 .cnx-h{display:flex;align-items:center;gap:10px}
 .cnx-h .row.langue{margin-left:auto}
@@ -1688,6 +1688,10 @@ table.tbl.tm{min-width:100%;border-collapse:separate;border-spacing:0}
 .sv-av{display:inline-flex;gap:4px;flex-wrap:wrap}
 .sv-av .chip{font-size:11px}
 .sv-classe h3 .sv-ouvrir{margin-left:auto}
+/* la pause d'une classe : le bouton avant « Ouvrir la séance » ; l'écran de pause des équipes */
+.sv-classe h3 .sv-pause{margin-left:auto}
+.sv-classe h3 .sv-pause~.sv-ouvrir,.sv-classe h3 .sv-pause~.chip{margin-left:0}
+.sv-pause-ecran h2{display:flex;align-items:center;gap:8px}
 .sv-dedans{font-size:12px;color:var(--muted);margin:-2px 0 8px}
 .sv-h2{margin:10px 0 0;font-size:20px}
 /* le tableau de bord du MJ (mj-tableau.js) : des onglets par classe, des tableaux comparatifs, un volet par équipe */
@@ -1725,6 +1729,14 @@ table.tbl.tm{min-width:100%;border-collapse:separate;border-spacing:0}
 .tb-nom{width:100%;min-width:110px;max-width:220px;box-sizing:border-box;border:1px solid transparent;border-radius:7px;padding:4px 7px;margin:-4px 0;font:inherit;color:inherit;background:transparent}
 .tb-nom:hover{border-color:var(--line-2);background:#fff}
 .tb-nom:focus{border-color:var(--accent);background:#fff;outline:none}
+/* l'ordre des équipes : la poignée devant le nom ; la ligne glissée pâlit, un trait bleu marque où elle tombera */
+.tb-nomc{display:flex;align-items:center;gap:2px;margin-left:-6px}
+.tb-glisse{flex:none;display:inline-grid;place-items:center;width:20px;height:26px;padding:0;border:0;border-radius:6px;background:transparent;color:var(--faint);cursor:grab}
+.tb-glisse:hover,.tb-glisse:focus-visible{color:var(--accent);background:var(--accent-soft);outline:none}
+.tb-glisse:active{cursor:grabbing}
+.tb-equipes tr.tb-glisse-on{opacity:.4}
+.tb-equipes tr.tb-avant td{box-shadow:inset 0 2px 0 var(--accent)}
+.tb-equipes tr.tb-apres td{box-shadow:inset 0 -2px 0 var(--accent)}
 .tb-ident{min-width:150px;text-transform:uppercase;font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:700;letter-spacing:.04em}
 .tb-mdp{display:inline-flex;align-items:center;gap:6px}
 .tb-oeil{display:inline-flex;align-items:center;border:0;background:none;padding:3px;border-radius:6px;color:var(--faint);cursor:pointer}
